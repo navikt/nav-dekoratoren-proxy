@@ -12,7 +12,7 @@ describe('proxy request forwarding', () => {
 		try {
 			const response = await request(`${proxy.url}/dekoratoren//ssr?teamName=a.b&private=not-for-logs`);
 			await response.body.dump();
-			expect(log).toHaveBeenCalledExactlyOnceWith('Beta: /dekoratoren//ssr');
+			expect(log).toHaveBeenCalledExactlyOnceWith('Proxy til navno: /dekoratoren//ssr');
 			expect(proxy.lastRequest.url).toBe('/dekoratoren//ssr?teamName=a.b&private=not-for-logs');
 		} finally {
 			log.mockRestore();

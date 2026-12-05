@@ -1,5 +1,8 @@
 name: Deploy proxy to prod
 on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions: { contents: read, id-token: write }
