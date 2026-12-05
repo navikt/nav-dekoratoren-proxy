@@ -1,5 +1,6 @@
 ingresses:
-  - https://www.nav.no/dekoratoren-proxy
+  - https://www.nav.no/dekoratoren
+  - https://appres.nav.no/common-html/v4/navno
 replicas:
   min: 2
   max: 10

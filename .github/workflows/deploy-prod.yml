@@ -5,8 +5,6 @@ on:
 permissions: { contents: read, id-token: write }
 jobs:
   build:
-    # Production deployment is temporarily disabled; deploy depends on this job.
-    if: ${{ false }}
     uses: navikt/navno-ci/.github/workflows/node-build.yml@v1
     permissions: { contents: read, id-token: write }
     with:

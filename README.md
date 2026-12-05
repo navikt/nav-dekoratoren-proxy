@@ -1,8 +1,12 @@
 # nav-dekoratoren-proxy
 
-En midlertidig transparent proxy for å teste trafikk mot dekoratøren som kjører i `navno`.
-Proxyen deployes som den separate Nais-appen `nav-dekoratoren-proxy` i
-`personbruker`, slik at den kan kjøre side om side med `nav-dekoratoren`. Alle
+En midlertidig transparent proxy som sender trafikk fra `personbruker` videre til
+dekoratøren som kjører i `navno`. Proxyen deployes kun til `personbruker`, som
+Nais-appen `nav-dekoratoren`. Den overtar dermed tjenestenavnet
+`nav-dekoratoren.personbruker` for eksisterende konsumenter. I prod eier proxyen
+fortsatt ingressene `https://www.nav.no/dekoratoren` og
+`https://appres.nav.no/common-html/v4/navno` til de flyttes manuelt. I dev
+deployes ingen ingress, siden den eies av `nav-dekoratoren` i `navno`. Alle
 metoder, stier, spørringer, headere og responsdata videresendes til
 `http://nav-dekoratoren.navno`. Ingen endepunkter valideres eller beskyttes av proxien, det gjøres i den faktiske nav-dekoratøren.
 
