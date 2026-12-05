@@ -31,7 +31,7 @@ export function createProxyApp(config: AppConfig): { app: Hono<{ Bindings: HttpB
 
 		try {
 			const headers = stripHopByHopHeaders(requestHeadersToHeadersMap(incoming.headers));
-			logger.info(`Beta: ${details.rawTarget.split('?')[0] || '/'}`);
+			logger.info(`Proxy til navno: ${details.rawTarget.split('?')[0] || '/'}`);
 			const upstream = await agent.request({
 				origin: config.upstreamUrl,
 				path: details.rawTarget,
